@@ -3,6 +3,9 @@ import sqlite3
 from flask_session import Session
 from cryptography.fernet import Fernet
 from werkzeug.security import check_password_hash,generate_password_hash
+key = Fernet.generate_key()
+with open("secret.key","wb") as f:
+    f.write(key)
 
 app = Flask(__name__)
 
